@@ -97,17 +97,17 @@ bash eval_3_views.sh
 bash eval_2_views.sh
 ```
 
-#### Custom dataset
+#### Custom Data
 
 Prepare a COLMAP scene with registered images in `images/` and a sparse reconstruction in `sparse/0/` or `sparse/`. The reconstruction must include `cameras`, `images`, and `points3D` in binary or text format. Optional masks in `masks/` should match the original image dimensions, with zero for background.
 
-We also provided checkpoint which fine-tuned on [BlendedMVS](https://drive.google.com/drive/folders/1efpSlrYNGsEn3ah1LeR4ZsThgajSjSLv?usp=drive_link).
+We also provided checkpoint which fine-tuned on [BlendedMVS](https://drive.google.com/drive/folders/1efpSlrYNGsEn3ah1LeR4ZsThgajSjSLv?usp=drive_link), which achieved better results on custom data.
 
 ```bash
 # Check the cameras, sparse depth ranges and view groups without loading a model.
 python inference.py --scene /path/to/scene --validate-only
 
-python inference.py --scene /path/to/scene --checkpoint re10k.ckpt \
+python inference.py --scene /path/to/scene --checkpoint /path/to/blendedmvs.ckpt \
     --output-dir outputs/custom_scene
 ```
 

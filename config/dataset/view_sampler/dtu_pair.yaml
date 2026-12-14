@@ -1,0 +1,8 @@
+name: dtu_pair
+
+pair_path: assets/dtu_pair.txt
+
+# Use one reference view for supervision and the highest-ranked
+# source views as inputs. Override num_context_views with 2, 3, or 4.
+num_context_views: 2
+num_target_views: 1

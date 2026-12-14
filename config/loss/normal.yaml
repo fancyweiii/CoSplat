@@ -1,0 +1,21 @@
+normal:
+  weight: 0.01
+  apply_after_step: 0
+  # MVS depth normals supervise an RGB-guided low-frequency field while all
+  # tensors remain at the native HxW resolution.
+  structure_weight: 1.0
+  # DSINE supplies local tilt after its low-frequency frame is rotated onto the
+  # MVS depth-normal frame. The resulting hybrid target is supervised at HxW.
+  detail_weight: 1.0
+  detail_apply_after_step: 0
+  detail_ramp_steps: 500
+  detail_scale: 1.0
+  detail_charbonnier_eps: 1.e-3
+  # Two stride-1 a-trous passes give a 7x7 support without decimation.
+  lowpass_dilations: [1, 2]
+  lowpass_color_tau: 0.1
+  # Uncertain depth contributes less to structure, but never disappears.
+  depth_uncertainty_floor: 0.1
+  depth_uncertainty_power: 2.0
+  # Depth-derived normals require a valid 3x3 GT neighborhood at boundaries.
+  depth_gt_mask_erosion: 1

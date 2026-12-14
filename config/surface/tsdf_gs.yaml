@@ -1,0 +1,32 @@
+tsdf_gs:
+  voxel_size: 0.004
+  sdf_truc: 0.02
+  depth_truc: 5.0
+  # Keep every connected component with at least this many triangles.
+  # Set to 0 to fall back to the legacy num_cluster behavior.
+  min_component_triangles: 500
+  num_cluster: 1
+  bounded: true
+  mesh_res: 1024
+  use_train_view: true
+  # Only the sparse input/context views participate in mesh extraction.
+  use_val_view: false
+
+  # Before TSDF integration, retain a depth pixel only when its round-trip
+  # reprojection agrees with at least one other input view (2 views total).
+  enable_reprojection_filter: true
+  reprojection_pixel_threshold: 2.0
+  reprojection_depth_threshold: 0.1
+  min_reprojection_view_support: 2
+
+  # Multi-view mesh cleaning: every retained vertex must project into at
+  # least two input foreground masks, then only the first face hit by each
+  # foreground camera ray is retained (union over input views).
+  enable_mask_support_filter: true
+  min_mask_view_support: 2
+  mask_dilation_radius: 2
+  enable_first_hit_filter: true
+  # Depth/masks are 256px during inference; denser silhouette rays avoid
+  # dropping valid fine triangles merely because no 256px ray crosses them.
+  first_hit_ray_scale: 4
+  raycast_chunk_size: 65536

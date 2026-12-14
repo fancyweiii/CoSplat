@@ -1,0 +1,7 @@
+defaults:
+  - depthsplat_defaults
+  - _self_
+
+name: depthsplat
+unimatch_weights_path: pretrained/gmdepth-scale1-resumeflowthings-scannet-5d9d7964.pth
+normal_teacher_root: third_party/DSINE

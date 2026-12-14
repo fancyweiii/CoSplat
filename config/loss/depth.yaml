@@ -1,0 +1,9 @@
+depth:
+  # Supervise both input-view encoder depth and target-view rendered depth.
+  enabled: ${depth_supervision.enabled}
+  weight: ${depth_supervision.weight}
+  encoder_weight: 1.0
+  render_weight: 0.0
+  loss_type: l1
+  min_depth: 1.e-6
+  max_depth: null

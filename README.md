@@ -1,8 +1,11 @@
 <h1 align="center">CoSplat: Complementary Surface Geometry Learning for Generalizable Surface Reconstruction</h1>
 
 <p align="center">
-  <!-- Authors -->
+  Fance Wei, Yanan He, Zhetong Yan, Siwen Quan, Pei An, and Jiaqi Yang
+  <br>
+  <a href="https://arxiv.org/abs/2612.48844"><img src="https://img.shields.io/badge/arXiv-2612.48844-b31b1b" alt="arXiv"></a>
 </p>
+
 
 <p align="center">
   <img src="assets/pipeline.png" width="97%" alt="CoSplat pipeline with geometry-calibrated normal supervision and tangent-plane depth propagation"/>
@@ -109,6 +112,22 @@ python inference.py --scene /path/to/scene --validate-only
 
 python inference.py --scene /path/to/scene --checkpoint /path/to/blendedmvs.ckpt \
     --output-dir outputs/custom_scene
+```
+
+## Citation
+
+If you find this project useful, please cite:
+
+```bibtex
+@misc{wei2026cosplatcomplementarysurfacegeometry,
+  title = {CoSplat: Complementary Surface Geometry Learning for Generalizable Surface Reconstruction},
+  author = {Fance Wei and Yanan He and Zhetong Yan and Siwen Quan and Pei An and Jiaqi Yang},
+  year = {2026},
+  eprint = {2612.48844},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.48844},
+}
 ```
 
 ## Acknowledgements
